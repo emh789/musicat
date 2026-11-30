@@ -6,12 +6,14 @@
 .mc_videos_index
 .mc_videos_index_category
 .mc_videos_index_category_heading
-  @include border.shadowed
+  // @include border.shadowed
   font-family: font.$family-marquee
   font-size: 1.1em
   font-style: italic
   font-weight: bold
   text-align: center
+
+.mc_videos_index_category_videos
 
 .mc_videos_index_video
   cursor: pointer
@@ -52,9 +54,12 @@
     flex-wrap: wrap
 
   .mc_videos_index_category_heading
+    border-bottom-width: border.$width
+    border-top-width: border.$width
     padding: margin.$half margin.$one
     text-align: right
-    text-shadow: 1px 1px 1px black
+    &:first-of-type
+      border-top-width: 0
 
   .mc_videos_index_video
     align-items: start
@@ -95,7 +100,8 @@
     flex-direction: column
 
   .mc_videos_index_category_heading
-    margin-bottom: margin.$half
+    border-width: border.$width
+    margin-bottom: margin.$one
     padding: margin.$quarter
 
   .mc_videos_index_category_videos
@@ -136,13 +142,13 @@
     display: flex
     flex-direction: column
     row-gap: margin.$one
-    width: 35rem
 
   .mc_videos_index_category
     display: flex
     flex-direction: column
 
   .mc_videos_index_category_heading
+    border-width: border.$width
     margin-bottom: margin.$one
     padding: margin.$quarter
 
@@ -152,6 +158,9 @@
     flex-direction: row
     flex-wrap: wrap
     margin-bottom: margin.$one
+    max-width: 35rem
+    padding-left: margin.$quarter
+    padding-right: margin.$quarter
     row-gap: margin.$one
 
   .mc_videos_index_video
@@ -190,6 +199,7 @@
     flex-direction: column
 
   .mc_videos_index_category_heading
+    border-width: border.$width
     margin-bottom: margin.$one
     padding: margin.$quarter
 
@@ -198,6 +208,8 @@
     display: flex
     flex-direction: row
     flex-wrap: wrap
+    padding-left: margin.$quarter
+    padding-right: margin.$quarter
     max-width: 71rem
     row-gap: margin.$one
 
