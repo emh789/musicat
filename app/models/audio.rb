@@ -38,11 +38,11 @@ class Audio < ApplicationRecord
   validates :duration_mins,          allow_blank: true, length: { maximum: 3 }, numericality: { only_integer: true }
   validates :duration_secs,          allow_blank: true, length: { maximum: 3 }, numericality: { only_integer: true }
   validates :duration_mils,          allow_blank: true, length: { maximum: 3 }, numericality: { only_integer: true }
-  validates_with IsrcValidator
   validates :isrc_country_code,      allow_blank: true, length: { is: 2 }
-  validates :isrc_designation_code,  allow_blank: true, length: { is: 5 }, uniqueness: { scope: :isrc_year_of_reference }
+  validates :isrc_designation_code,  allow_blank: true, length: { is: 5 }
   validates :isrc_registrant_code,   allow_blank: true, length: { is: 3 }
   validates :isrc_year_of_reference, allow_blank: true, length: { is: 2 }
+  validates_with IsrcValidator
 
   has_many :album_audio,    -> { includes_audio   }, dependent: :destroy
   has_many :audio_keywords, -> { includes_keyword }, dependent: :destroy

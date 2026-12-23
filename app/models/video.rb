@@ -37,11 +37,11 @@ class Video < ApplicationRecord
 
   before_validation :strip_whitespace_edges_from_entered_text
 
-  validates_with IsrcValidator
   validates :isrc_country_code,       allow_blank: true, length: { is: 2 }
-  validates :isrc_designation_code,   allow_blank: true, length: { is: 5 }, uniqueness: { scope: :isrc_year_of_reference }
+  validates :isrc_designation_code,   allow_blank: true, length: { is: 5 }
   validates :isrc_registrant_code,    allow_blank: true, length: { is: 3 }
   validates :isrc_year_of_reference,  allow_blank: true, length: { is: 2 }
+  validates_with IsrcValidator
 
   has_many :event_videos,   -> { includes_event },   dependent: :destroy
   has_many :video_keywords, -> { includes_keyword }, dependent: :destroy
