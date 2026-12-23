@@ -37,6 +37,7 @@ class Video < ApplicationRecord
 
   before_validation :strip_whitespace_edges_from_entered_text
 
+  validates_with IsrcValidator
   validates :isrc_country_code,       allow_blank: true, length: { is: 2 }
   validates :isrc_designation_code,   allow_blank: true, length: { is: 5 }, uniqueness: { scope: :isrc_year_of_reference }
   validates :isrc_registrant_code,    allow_blank: true, length: { is: 3 }
@@ -189,16 +190,16 @@ class Video < ApplicationRecord
     pictures_count.to_i > 0
   end
 
-  def does_have_title
-    title.to_s.length > 0
-  end
-
   def does_have_pictures_published
     pictures_published.count.to_i > 0
   end
 
   def does_have_source_uploaded
     self.source_uploaded.attached? == true
+  end
+
+  def does_have_title
+    title.to_s.length > 0
   end
 
   def does_not_have_attached(attribute)

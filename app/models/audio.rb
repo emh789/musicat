@@ -38,6 +38,7 @@ class Audio < ApplicationRecord
   validates :duration_mins,          allow_blank: true, length: { maximum: 3 }, numericality: { only_integer: true }
   validates :duration_secs,          allow_blank: true, length: { maximum: 3 }, numericality: { only_integer: true }
   validates :duration_mils,          allow_blank: true, length: { maximum: 3 }, numericality: { only_integer: true }
+  validates_with IsrcValidator
   validates :isrc_country_code,      allow_blank: true, length: { is: 2 }
   validates :isrc_designation_code,  allow_blank: true, length: { is: 5 }, uniqueness: { scope: :isrc_year_of_reference }
   validates :isrc_registrant_code,   allow_blank: true, length: { is: 3 }
@@ -166,6 +167,10 @@ class Audio < ApplicationRecord
 
   def does_have_keywords
     keywords_count.to_i > 0
+  end
+
+  def does_have_title
+    title.to_s.length > 0
   end
 
   def does_not_have_source_uploaded
@@ -394,7 +399,6 @@ class Audio < ApplicationRecord
   def should_generate_new_friendly_id?
     date_released_changed? ||
     source_uploaded.changed? ||
-    subtitle_changed? ||
     title_changed? ||
     super
   end
@@ -402,8 +406,7 @@ class Audio < ApplicationRecord
   def slug_candidates
     [
       [:title],
-      [:title, :subtitle],
-      [:title, :subtitle, :year]
+      [:title, :year]
     ]
   end
 
